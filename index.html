@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Andreas | Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+    <div class="login-box">
+        <div class="login-icon"><span>🔒</span></div>
+        <p class="login-kicker">HANYA ORANG TERTENTU YANG BISA MASUK KE WEBSITE INI !!</p>
+        <h1>WHO IS<br><span>YOUR LOVER?</span></h1>
+        <p class="login-question">Siapa Pacar Anda?</p>
+        <form id="loginForm">
+            <div class="login-input"><span>♡</span><input type="text" id="loverPassword" placeholder="Masukkan nama pacar..." autocomplete="off" required></div>
+            <button type="submit" class="login-button">UNLOCK ACCESS ↗</button>
+            <p id="loginError" class="login-error"></p>
+        </form>
+        <div class="login-footer">RAHUL ANDREASS © 2026</div>
+    </div>
+</div>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+        <div class="lock-animation" id="lockAnimation"><div class="lock-shackle"></div><div class="lock-body"><div class="lock-keyhole"></div></div></div>
+        <h2 id="loadingTitle">SABAR EEE... MASIH DI CEK !!</h2>
+        <p id="loadingDescription">TUNGGU DULU....</p>
+        <div class="loading-track"><div class="loading-progress"></div></div>
+        <span class="loading-percent">PARAH SIH KALAU TIDAK TAU !!</span>
+    </div>
+</div>
+
+<header class="navbar">
+    <a href="#home" class="logo"><span>RA.</span> RAHUL ANDREASS</a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <nav id="navMenu">
+        <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#tontonan">TONTONAN</a><a href="#girlfriend" class="girlfriend-nav">MY GIRLFRIEND</a><a href="#contact">CONTACT</a>
+    </nav>
+    <div class="nav-right">
+        <!-- LAMPU MEJA BELAJAR - TARIK TALINYA BUAT GANTI WARNA -->
+        <div class="desk-lamp" id="deskLamp" title="Tarik talinya untuk ganti warna!">
+          <div class="lamp-head">
+            <div class="lamp-shade"></div>
+            <div class="lamp-bulb" id="lampBulb"></div>
+          </div>
+          <div class="lamp-arm"></div>
+          <div class="lamp-base"></div>
+          <div class="lamp-cord" id="lampCord">
+            <div class="cord-line"></div>
+            <div class="cord-handle">●</div>
+          </div>
+          <span id="themeName">Default (1/21)</span>
+        </div>
+        <a href="#contact" class="talk-btn">Let's Talk ↗</a>
+    </div>
+</header>
+
+<main id="app">
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="welcome">━━ WELCOME TO MY WEBSITE</p>
+        <h1>RAHUL <span>ANDREAS</span></h1>
+        <p class="description">Exploring technology, creativity,<br>design, digital experiences and My Girlfriend Pictures.</p>
+        <div class="hero-buttons">
+            <a href="#about" class="btn-primary">➤ Explore More</a>
+            <a href="#contact" class="btn-outline">♙ Contact Me</a>
+        </div>
+    </div>
+</section>
+<section class="dashboard">
+    <div class="panel about-panel">
+        <img src="foto/me.jpeg" alt="Rahul Andreas" class="about-photo" onclick="openSingleImage('foto/me.jpeg', 'Rahul Andreas')">
+        <div><h2>ABOUT ME.</h2><p>Hello! I'm <b>Rahul Andreass.</b> This is my personal website, a place to showcase my creativity, interests, projects and digital journey.</p><a href="#about" class="small-btn">Learn More →</a></div>
+    </div>
+    <div class="panel">
+        <h2>MY SKILLS.</h2>
+        <div class="skills-grid">
+            <a href="#programming"><span>⌘</span>Programming</a><a href="#design"><span>✿</span>Design</a><a href="#gaming"><span>🎮</span>Gaming</a><a href="#drawing"><span>◎</span>My Drawing</a><a href="#language"><span>⚙</span>Language</a><a href="#more"><span>♜</span>More...</a>
+        </div>
+    </div>
+    <div class="panel girlfriend-panel">
+        <h2>MY GIRLFRIEND.</h2>
+        <div class="album-preview">
+            <a href="#album-random" class="album-card"><div class="album-cover pink-one">♡</div><div class="album-info"><h3>Random Picts</h3><p>A beautiful collection of memories.</p></div></a>
+            <a href="#album-smiles" class="album-card"><div class="album-cover pink-two">☺</div><div class="album-info"><h3>Her Smiles</h3><p>Don't forget to smile, you're beautiful.</p></div></a>
+        </div>
+        <a href="#game-for-you" class="album-card" style="display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;"><div class="album-cover pink-one" style="width:60px;height:60px;font-size:30px;flex-shrink:0;">🎮</div><div class="album-info" style="padding:0;"><h3>This Game For You ♡</h3><p>Onet & Puzzle — Main bareng aku!</p></div></a>
+        <a href="#tontonan" class="album-card" style="display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-color:#ff69b4;"><div class="album-cover pink-two" style="width:60px;height:60px;font-size:30px;flex-shrink:0;">📺</div><div class="album-info" style="padding:0;"><h3>Tontonan ♡</h3><p>Bosan sayang?? Nonton di sini !!</p></div></a>
+        <p class="girlfriend-name">♡ Harsifan Yunarsi ♡</p>
+    </div>
+</section>
+
+<!-- BARU - HOME TAMPILIN SEMUA KECUALI FOTO RANDOM & HER SMILES -->
+<section class="dashboard" style="padding-top:0;">
+    <div class="panel"><h2>PROGRAMMING.</h2><p style="font-size:13px;color:#c5bed3;line-height:1.7;">HTML, CSS, JavaScript, Python, C++ & PHP. Klik untuk lihat contoh code-nya.</p><a href="#programming" class="small-btn">Open Programming →</a></div>
+    <div class="panel"><h2>DESIGN.</h2><p style="font-size:13px;color:#c5bed3;line-height:1.7;">CorelDRAW, Photoshop, Word & Excel. Klik untuk lihat hasil design.</p><a href="#design" class="small-btn">Open Design →</a></div>
+    <div class="panel"><h2>GAMING.</h2><p style="font-size:13px;color:#c5bed3;line-height:1.7;">MotoGP 26, Mobile Legends, Ghost of Tsushima, PUBG & VALORANT.</p><a href="#gaming" class="small-btn">Open Gaming →</a></div>
+    <div class="panel"><h2>MY DRAWING.</h2><p style="font-size:13px;color:#c5bed3;line-height:1.7;">Koleksi gambar tangan gua. Klik untuk lihat full.</p><a href="#drawing" class="small-btn">Open Drawing →</a></div>
+    <div class="panel"><h2>LANGUAGE.</h2><p style="font-size:13px;color:#c5bed3;line-height:1.7;">7 bahasa! Klik tiap bahasa untuk dengar kalimat perkenalan.</p><a href="#language" class="small-btn">Open Language →</a></div>
+    <div class="panel"><h2>MORE...</h2><p style="font-size:13px;color:#c5bed3;line-height:1.7;">Speaking, Editing Fanny, Writing Jepang & AI. Klik untuk explore.</p><a href="#more" class="small-btn">Open More →</a></div>
+</section>
+
+<!-- ===== HOME - TONTONAN - NYAMBUNG KE YOUTUBE & TIKTOK ===== -->
+<section class="dashboard" style="padding-top:0;">
+  <div class="panel home-tontonan-panel" style="grid-column:1/-1;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <h2 style="margin:0;">TONTONAN.</h2>
+      <a href="#tontonan" class="small-btn">Buka Semua Tontonan →</a>
+    </div>
+    <p style="font-size:13px;color:#c5bed3;line-height:1.7;margin:10px 0;">Bosan sayang?? Nonton di sini !! ♡ Cari video apapun, langsung nonton di sini.</p>
+
+    <!-- Search Home - Nyambung ke halaman YouTube / TikTok -->
+    <div class="home-tontonan-search">
+      <input id="homeTontonanQuery" placeholder="Cari di YouTube / TikTok... contoh: lagu galau" onkeydown="if(event.key==='Enter') homeTontonanGo('youtube')">
+      <button class="home-yt-btn" onclick="homeTontonanGo('youtube')">▶ YouTube</button>
+      <button class="home-tt-btn" onclick="homeTontonanGo('tiktok')">♪ TikTok</button>
+    </div>
+
+    <div class="home-tontonan-grid">
+      <a href="#tontonan-youtube" class="home-tontonan-card yt-card-home">
+        <img src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" alt="YouTube">
+        <div><h3>▶ YouTube</h3><p>Nonton, Search & Scroll kayak di aplikasi YouTube. Klik buat buka full.</p><span class="home-tag">TONTONAN • YOUTUBE</span></div>
+      </a>
+      <a href="#tontonan-tiktok" class="home-tontonan-card tt-card-home">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80" alt="TikTok">
+        <div><h3>♪ TikTok</h3><p>Scroll FYP ke atas-bawah, Search & Download. Klik buat buka full.</p><span class="home-tag">TONTONAN • TIKTOK</span></div>
+      </a>
+      <a href="#tontonan" class="home-tontonan-card all-card-home">
+        <div style="font-size:40px;">📺</div>
+        <div><h3>Semua Tontonan</h3><p>Bosan sayang?? Nonton di sini !! Satu tempat buat YouTube + TikTok.</p><span class="home-tag">TONTONAN • ALL</span></div>
+      </a>
+    </div>
+    <p style="font-size:11px;color:#ff9bce;margin-top:12px;">Login sebagai: <span id="homeViewerName">sayang</span> ♡ • Tersimpan otomatis • <a href="#girlfriend" style="text-decoration:underline;">Ke My Girlfriend ♡</a> • <a href="#tontonan-youtube" style="text-decoration:underline;">Ke YouTube ▶</a> • <a href="#tontonan-tiktok" style="text-decoration:underline;">Ke TikTok ♪</a></p>
+  </div>
+</section>
+
+<footer>
+    <div class="socials"><a href="#">◉</a><a href="#">▶</a><a href="#">◈</a><a href="#">◎</a><a href="#">𝕏</a></div>
+    <p>© 2026 <span>RAHUL ANDREASS.</span> <i>All Rights Reserved.</i></p>
+    <p class="motto">DREAM • CREATE • INSPIRE</p>
+</footer>
+</main>
+
+<div class="code-viewer" id="codeViewer">
+    <div class="code-viewer-box">
+        <div class="code-viewer-header">
+            <div style="display:flex;gap:12px;align-items:center;"><span class="code-viewer-logo" id="codeViewerLogo">⌘</span><div><h3 id="codeViewerTitle">HTML</h3><p>RAHUL ANDREASS • CODE COLLECTION</p></div></div>
+            <div class="code-viewer-actions"><button id="copyCodeBtn">COPY 📋</button><button id="closeCodeViewer">×</button></div>
+        </div>
+        <pre><code id="codeViewerContent"></code></pre>
+        <p class="code-viewer-footer">DREAM • CREATE • INSPIRE — RA. RAHUL ANDREASS © 2026</p>
+    </div>
+</div>
+
+<div class="image-viewer" id="imageViewer">
+    <button id="closeViewer">×</button><button id="prevImage">‹</button><img id="viewerImage" src="" alt="Preview"><button id="nextImage">›</button><p id="viewerCaption"></p>
+</div>
+
+<audio id="randomMusic" loop preload="auto"><source src="assets/music/bola-mata-sayu.mp3" type="audio/mpeg"></audio>
+<audio id="smilesMusic" loop preload="auto"><source src="assets/music/sweet.mp3" type="audio/mpeg"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
