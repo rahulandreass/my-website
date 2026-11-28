@@ -1,4 +1,6 @@
 // ===== FIX UNLOCK: LOGIN DITARUH PALING ATAS BIAR GAK KE-BLOCK ERROR LAIN =====
+// HAPUS SISA AUTO LOGIN LAMA - BIAR YANG PERNAH KE-SAVE JADI KETIK ULANG
+try{ localStorage.removeItem("rahulViewer"); }catch(e){}
 const app = document.getElementById("app");
 const viewer = document.getElementById("imageViewer");
 const viewerImage = document.getElementById("viewerImage");
@@ -12,16 +14,8 @@ let onetCols = 4, onetRows = 4, onetBoard = [], onetSelected = -1, onetMoves = 0
 let puzzleTiles = [1,2,3,4,5,6,7,8,0], puzzleMoves = 0;
 function stopGameTimer(){ try{ if(onetTimer) clearInterval(onetTimer); }catch(e){} }
 
-// ===== TONTONAN - AUTO LOGIN TERSIMPAN =====
-function getViewerUser(){ try{ return localStorage.getItem("rahulViewer") || ""; }catch(e){ return ""; } }
-function saveViewerUser(name){ try{ localStorage.setItem("rahulViewer", name); }catch(e){} }
-(function autoLoginViewer(){
-  const saved = getViewerUser();
-  const ls = document.getElementById("loginScreen");
-  if(saved && ls){ setTimeout(()=>{ ls.classList.add("hide"); ls.style.pointerEvents="none"; document.body.style.overflow="auto"; }, 600); }
-})();
-
 // ===== LOGIN - PALING ATAS, LANGSUNG AKTIF =====
+// TANPA AUTO LOGIN - TIAP BUKA WEB HARUS KETIK ULANG
 const loginScreen=document.getElementById("loginScreen");
 const loginForm=document.getElementById("loginForm");
 const loverPassword=document.getElementById("loverPassword");
@@ -32,7 +26,7 @@ const lockAnimation=document.getElementById("lockAnimation");
 const loadingTitle=document.getElementById("loadingTitle");
 const loadingDescription=document.getElementById("loadingDescription");
 const loadingProgress=document.querySelector(".loading-progress");
-const correctAnswers=["rahul andreas","rahul","auna","akame","andreas","andreass","murasaki","dena","harsifan","wa dena","dena"];
+const correctAnswers=["auna","andreass","dena"];
 function startUnlockAnimation(){
   if(!loadingScreen) return;
   loadingScreen.classList.add("active");
@@ -47,7 +41,6 @@ loginForm?.addEventListener("submit", e=>{
   e.preventDefault();
   const a = loverPassword.value.trim().toLowerCase().replace(/\s+/g," ");
   if(correctAnswers.includes(a)){
-    saveViewerUser(a); // <-- SIMPAN LOGIN BIAR BESOK GAK KETIK LAGI
     if(loginError) loginError.textContent="";
     if(loginButton) loginButton.disabled=true;
     startUnlockAnimation();
@@ -246,9 +239,9 @@ const TT_PRESET = [
 function ytThumb(id){ return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }
 function ytSearchURL(q){ return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`; }
 pages["tontonan"] = () => {
-  const user = getViewerUser() || "sayang";
+  const user = "sayang";
   return `<section class="subpage pink-page"><p class="page-kicker">MY GIRLFRIEND • TONTONAN</p><h1 class="page-title">TONTONAN 📺</h1><p class="page-description">Bosan sayang?? Nonton di sini !!</p>
-  <div class="tontonan-wrap"><div class="tontonan-head"><h2>Hai ${user} ♡ Mau nonton apa hari ini?</h2><p>Bosan sayang?? Nonton di sini !!</p><span class="viewer-badge">Login sebagai: ${user} ♡ • Tersimpan otomatis</span></div>
+  <div class="tontonan-wrap"><div class="tontonan-head"><h2>Hai ${user} ♡ Mau nonton apa hari ini?</h2><p>Bosan sayang?? Nonton di sini !!</p></div>
   <div class="tontonan-apps">
     <a href="#tontonan-youtube" class="tontonan-app yt"><b>▶ YouTube</b><span>Nonton video apapun • Search • Scroll • Full Screen</span></a>
     <a href="#tontonan-tiktok" class="tontonan-app tt"><b>♪ TikTok</b><span>Scroll FYP • Search • Buka di App • Download</span></a>
@@ -257,9 +250,8 @@ pages["tontonan"] = () => {
   <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;"><a href="#home" class="small-btn">← Back to Home</a><a href="#girlfriend" class="small-btn">← Back to My Girlfriend</a></div></section>`;
 };
 pages["tontonan-youtube"] = () => {
-  const user = getViewerUser() || "sayang";
   const cards = YT_PRESET.map(v=>`<div class="yt-card" onclick="ytPlay('${v.id}','${v.title.replace(/'/g,"")}')"><img src="${ytThumb(v.id)}"><div><h4>${v.title}</h4><p>${v.ch} • Klik untuk nonton</p></div></div>`).join("");
-  return `<section class="subpage pink-page"><p class="page-kicker">TONTONAN • YOUTUBE • LOGIN: ${user}</p><h1 class="page-title">YOUTUBE ▶</h1>
+  return `<section class="subpage pink-page"><p class="page-kicker">TONTONAN • YOUTUBE</p><h1 class="page-title">YOUTUBE ▶</h1>
   <div class="tontonan-wrap">
     <div class="yt-bar"><input id="ytQuery" placeholder="Cari video apapun... contoh: lagu galau, vlog, kartun" onkeydown="if(event.key==='Enter') ytDoSearch()"><button onclick="ytDoSearch()">🔍 Cari</button><button onclick="ytOpenYouTube()" style="background:#fff;color:#000;">Buka YouTube Asli ↗</button></div>
     <iframe id="ytPlayer" class="yt-player" src="https://www.youtube.com/embed/${YT_PRESET[0].id}?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -271,9 +263,8 @@ pages["tontonan-youtube"] = () => {
   <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;"><a href="#home" class="small-btn">← Home</a><a href="#tontonan" class="small-btn">← Back to Tontonan</a><a href="#tontonan-tiktok" class="small-btn">Ke TikTok ♪</a></div></section>`;
 };
 pages["tontonan-tiktok"] = () => {
-  const user = getViewerUser() || "sayang";
   const cards = TT_PRESET.map(v=>`<div class="tt-card"><iframe src="https://www.tiktok.com/embed/v2/${v.id}" allowfullscreen scrolling="no" allow="encrypted-media;"></iframe><div class="tt-actions"><a href="https://www.tiktok.com/@tiktok/video/${v.id}" target="_blank">▶ Buka di TikTok</a><a href="https://www.tiktok.com/@tiktok/video/${v.id}" target="_blank">⬇ Download / Save</a></div></div>`).join("");
-  return `<section class="subpage pink-page"><p class="page-kicker">TONTONAN • TIKTOK • LOGIN: ${user}</p><h1 class="page-title">TIKTOK ♪</h1>
+  return `<section class="subpage pink-page"><p class="page-kicker">TONTONAN • TIKTOK</p><h1 class="page-title">TIKTOK ♪</h1>
   <div class="tontonan-wrap">
     <div class="yt-bar"><input id="ttQuery" placeholder="Cari di TikTok... contoh: fyp, kucing lucu, dance" onkeydown="if(event.key==='Enter') ttDoSearch()"><button onclick="ttDoSearch()">🔍 Cari di TikTok</button><button onclick="ttOpenApp()" style="background:#25F4EE;color:#000;">Buka App TikTok ↗</button></div>
     <p style="text-align:center;color:#c5bed3;font-size:12px;margin-bottom:10px;">Scroll ke bawah kayak di TikTok 👇 • Kalo mau download, klik <b>Download / Save</b> terus di app TikTok klik titik 3 > Save Video</p>
@@ -331,8 +322,6 @@ function homeTontonanGo(platform){
       const ttInput = document.getElementById("ttQuery");
       if(ttInput) ttInput.value = savedQ;
     }
-    const hv = document.getElementById("homeViewerName");
-    if(hv){ try{ hv.textContent = localStorage.getItem("rahulViewer") || "sayang"; }catch(e){} }
   }, 400);
 }
 
@@ -374,8 +363,6 @@ function renderPage(){
     if(route==="home"){ app.innerHTML=homeHTML; } else { app.innerHTML=pages[route]?pages[route]():homeHTML; }
     document.querySelectorAll("nav a").forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+route));
     animateScroll(); animateProgress();
-    // Update nama viewer di Home
-    setTimeout(()=>{ const hv=document.getElementById("homeViewerName"); if(hv){ try{ hv.textContent=getViewerUser()||"sayang"; }catch(e){} } }, 100);
     // Auto-search dari Home Tontonan
     if(route==="tontonan-youtube"){
       setTimeout(()=>{ try{ const q=sessionStorage.getItem("tontonanQuery")||""; if(q){ const inp=document.getElementById("ytQuery"); if(inp) inp.value=q; ytDoSearch(q); sessionStorage.removeItem("tontonanQuery"); } }catch(e){} }, 300);
