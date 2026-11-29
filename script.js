@@ -26,7 +26,7 @@ const lockAnimation=document.getElementById("lockAnimation");
 const loadingTitle=document.getElementById("loadingTitle");
 const loadingDescription=document.getElementById("loadingDescription");
 const loadingProgress=document.querySelector(".loading-progress");
-const correctAnswers=["アカメ"];
+const correctAnswers=["auna", "andreass", "rahul", "dena"];
 function startUnlockAnimation(){
   if(!loadingScreen) return;
   loadingScreen.classList.add("active");
